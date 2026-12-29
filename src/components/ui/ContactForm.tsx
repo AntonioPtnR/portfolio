@@ -36,6 +36,14 @@ export default function ContactForm({ lang }: Props) {
 
         const form = e.currentTarget;
         const data = new FormData(form);
+
+        // Honeypot anti-spam guard: bots fill hidden fields, humans don't.
+        if (data.get("botcheck")) {
+          setStatus("sent");
+          form.reset();
+          return;
+        }
+
         data.append("access_key", "7674ccd6-49b7-4d99-9396-59496784df7b");
 
         try {
@@ -119,11 +127,22 @@ export default function ContactForm({ lang }: Props) {
           id="message"
           name="message"
           required
+          maxLength={2000}
           rows={5}
           placeholder={t(lang, "form.mensaje-placeholder")}
           className={`${inputClasses} resize-y min-h-[120px]`}
         />
       </div>
+
+      {/* Honeypot field: hidden from real users, filled by spam bots */}
+      <input
+        type="text"
+        name="botcheck"
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
 
       <button
         type="submit"
