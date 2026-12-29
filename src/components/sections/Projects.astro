@@ -57,12 +57,12 @@ const filterValues: string[] = ["all", ...allCategories.sort().map((c) => c.toLo
       </div>
     </div>
 
-    <!-- Project grid -->
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <!-- Project grid (centered, wraps to N columns per breakpoint) -->
+    <div class="flex flex-wrap items-stretch justify-center gap-6">
       {
         projects.map((p, idx) => (
           <article
-            class="project-card card-premium group flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] hover-lift hover-glow animate-fade-up"
+            class="project-card card-premium group flex w-full flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] hover-lift hover-glow animate-fade-up sm:max-w-[calc(50%-0.75rem)] lg:max-w-[calc(33.333%-1rem)]"
             style={`--i:${idx + 1}; animation-delay: ${(idx + 1) * 100}ms`}
             data-category={p.category ? p.category.toLowerCase() : ""}
           >
